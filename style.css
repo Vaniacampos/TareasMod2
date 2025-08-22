@@ -1,0 +1,227 @@
+
+:root{
+    --bg: #0f1115;
+    --panel: #151923;
+    --panel-2: #0e1420;
+    --text: #e7ebf3;
+    --muted: #a7b0c0;
+    --brand: #6aa2ff;
+    --brand-2: #7df0d1;
+    --accent: #ffd166;
+    --radius: 14px;
+    --gap: 1rem;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { font-size: 16px; }
+
+body{
+    margin: 0;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+     color: var(--text);            /* Se HEREDA a los hijos */
+    background: radial-gradient(1200px 600px at 10% -10%, #1a2030 0, #0b0f18 50%, #070a12 100%), var(--bg);
+    line-height: 1.5;
+}
+
+/* Los enlaces heredan color y se ajustan */
+a{ color: inherit; text-decoration: underline; text-decoration-color: var(--brand); }
+a:hover{ text-decoration-thickness: 3px; }
+
+/* Los botones heredan tipografía de body explícitamente */
+button, input, textarea{
+  font: inherit; /* HERENCIA explícita */
+    color: inherit;
+    background: none;
+    border: none;
+    outline: none;
+}
+
+/* Contenedor reutilizable */
+.container{
+    width: min(1100px, 92%);
+    margin-inline: auto;
+}
+
+/* Tipografías fluidas (responsive sin media queries) */
+h1{ font-size: clamp(1.8rem, 2.5vw + 1.2rem, 3rem); line-height: 1.1; margin: 0 0 .6rem; }
+h2{ font-size: clamp(1.4rem, 1.3vw + 1rem, 2rem);  margin: 0 0 .6rem; }
+h3{ font-size: 1.1rem; margin: 0 0 .25rem; }
+p{ margin: 0 0 1rem; }
+.muted{ color: var(--muted); }
+
+/* ===========================
+    HEADER (FLEX + STICKY)
+   =========================== */
+.site-header{
+  position: sticky; /* POSITION */
+    top: 0;
+    z-index: 50;
+    background: color-mix(in hsl, var(--panel) 80%, transparent);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid #1f2433;
+}
+.header-inner{
+  display: flex;               /* FLEXBOX */
+    align-items: center;
+    justify-content: space-between;
+    padding: .8rem 0;
+    gap: var(--gap);
+}
+.logo{ font-weight: 700; letter-spacing: .3px; color: var(--brand); text-decoration: none; }
+.nav-list{
+    display: flex; gap: 1rem; list-style: none; margin: 0; padding: 0;
+}
+.nav-list a{
+    padding: .35rem .7rem;
+    border-radius: 999px;
+}
+.nav-list a:hover{
+    background: #1a2130;
+}
+
+/* Botones */
+.btn{
+    padding: .6rem 1rem;
+    border-radius: 999px;
+    background: #1a2130;
+    border: 1px solid #252c3f;
+    cursor: pointer;
+    transition: transform .06s ease, background .2s ease, border-color .2s ease;
+}
+.btn:hover{ transform: translateY(-1px); border-color: #35415f; }
+.btn.primario{ background: linear-gradient(130deg, var(--brand), var(--brand-2)); color: #0a0f18; font-weight: 700; }
+.btn.secundario{ background: #1e2739; }
+.btn.fantasma{ background: transparent; border-color: #2b344b; }
+
+/* ===========================
+    HERO (relative + absolute)
+   =========================== */
+.hero{ padding: 3.5rem 0 2.5rem; }
+.hero-inner{
+  display: flex;               /* FLEXBOX */
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+}
+.lead{ color: var(--muted); max-width: 60ch; }
+.acciones{ display: flex; gap: .7rem; margin-top: .8rem; }
+
+.hero-media{
+  position: relative;          /* POSITION context */
+    min-width: 280px;
+}
+.tarjeta-hero{
+    background: linear-gradient(180deg, #121a2a, var(--panel));
+    border: 1px solid #222a3d;
+    border-radius: var(--radius);
+    padding: 2.5rem 3rem;
+    box-shadow: 0 12px 40px rgba(0,0,0,.35);
+}
+.badge{
+  position: absolute;          /* POSITION absolute */
+    top: -10px;
+    right: -10px;
+    background: var(--accent);
+    color: #1d1f23;
+    border-radius: 999px;
+    padding: .35rem .7rem;
+    font-weight: 700;
+    border: 2px solid #0f1115;
+}
+
+/* ===========================
+    CARDS (flex con wrap)
+   =========================== */
+.caracteristicas{ padding: 2.5rem 0; }
+.grid-cards{
+    margin-top: 1rem;
+  display: flex;               /* FLEXBOX */
+  flex-wrap: wrap;             /* wrap para responsive */
+    gap: 1rem;
+}
+.card{
+  flex: 1 1 240px;             /* grow | shrink | basis */
+    background: linear-gradient(180deg, #0c121d, var(--panel-2));
+    border: 1px solid #1f2537;
+    border-radius: var(--radius);
+    padding: 1rem;
+    min-height: 150px;
+}
+
+/* ===========================
+    FORM
+   =========================== */
+.contacto{ padding: 2.5rem 0; }
+.form{
+  display: flex;               /* FLEXBOX */
+    flex-wrap: wrap;
+    gap: 1rem;
+    background: #0c1220;
+    border: 1px solid #1f2537;
+    border-radius: var(--radius);
+    padding: 1rem;
+}
+.form label{
+    display: flex; flex-direction: column; gap: .35rem;
+    flex: 1 1 240px;
+}
+.form .full{ flex-basis: 100%; }
+input, textarea{
+    background: #0f1626;
+    border: 1px solid #1f2537;
+    border-radius: 10px;
+    padding: .7rem .8rem;
+    color: var(--text);
+}
+input:focus, textarea:focus{
+    border-color: var(--brand);
+    box-shadow: 0 0 0 3px color-mix(in hsl, var(--brand) 35%, transparent);
+}
+
+/* ===========================
+    FOOTER
+   =========================== */
+.site-footer{
+    border-top: 1px solid #1f2433;
+    padding: 1.2rem 0 3.5rem;
+    color: var(--muted);
+}
+
+/* ===========================
+    BOTÓN FLOTANTE (fixed)
+   =========================== */
+.boton-flotante{
+  position: fixed;             /* POSITION fixed */
+    right: 1rem;
+    bottom: 1rem;
+    width: 44px; height: 44px;
+    border-radius: 999px;
+    background: linear-gradient(130deg, var(--brand), var(--brand-2));
+    color: #0a0f18;
+    font-weight: 900;
+    border: 1px solid #2a334b;
+    box-shadow: 0 8px 28px rgba(0,0,0,.35);
+}
+
+/* ===========================
+    MEDIA QUERIES (RESPONSIVE)
+   =========================== */
+
+/* Tablets */
+@media (max-width: 900px){
+    .header-inner{ gap: .6rem; }
+    .nav-list{ gap: .6rem; }
+    .hero-inner{ flex-direction: column; align-items: stretch; }
+    .hero-media{ align-self: center; }
+}
+
+/* Móviles */
+@media (max-width: 600px){
+  .nav-list{ display: none; }     /* Menú colapsa (simplificado) */
+    .acciones{ flex-direction: column; }
+    .grid-cards{ gap: .8rem; }
+    .btn{ width: 100%; }
+}

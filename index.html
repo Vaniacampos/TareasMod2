@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Demo CSS: herencia, flexbox, position y responsive</title>
+<link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+
+<header class="site-header">
+    <div class="container header-inner">
+    <a class="logo" href="#">MiSitio</a>
+    <nav class="nav">
+        <ul class="nav-list">
+        <li><a href="#hero">Inicio</a></li>
+        <li><a href="#caracteristicas">Características</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+        </ul>
+    </nav>
+    <button class="btn primario">Acceder</button>
+    </div>
+    </header>
+
+<main>
+    <!-- HERO (position: relative + badge absolute) -->
+    <section id="hero" class="hero">
+    <div class="container hero-inner">
+        <div>
+        <h1>Diseño moderno con CSS</h1>
+        <p class="lead">
+            Esta página demuestra <strong>herencia</strong>, <strong>flexbox</strong>,
+            <strong>position</strong> y <strong>diseño responsivo</strong>.
+        </p>
+        <div class="acciones">
+            <button class="btn secundario">Aprender más</button>
+            <button class="btn fantasma">Documentación</button>
+        </div>
+        </div>
+        <div class="hero-media">
+        <div class="tarjeta-hero">📦 Caja de demostración</div>
+        <span class="badge">Nuevo</span>
+        </div>
+    </div>
+    </section>
+
+    <!-- SECCIÓN de tarjetas (flexbox con wrap) -->
+    <section id="caracteristicas" class="caracteristicas">
+    <div class="container">
+        <h2>Características</h2>
+        <p class="muted">
+        Este texto hereda tipografía y color del <code>body</code>. El enlace
+        <a href="#contacto">aquí</a> demuestra estilos heredados/reescritos.
+        </p>
+
+        <div class="grid-cards">
+        <article class="card">
+            <h3>Herencia</h3>
+            <p>La tipografía y el color base se heredan desde <code>body</code>.</p>
+            <button class="btn">Botón heredando fuente</button>
+        </article>
+        <article class="card">
+            <h3>Flexbox</h3>
+            <p>Layout del header, hero y tarjetas con <code>display: flex</code>.</p>
+            <button class="btn">Ver más</button>
+        </article>
+        <article class="card">
+            <h3>Position</h3>
+            <p><code>sticky</code> en el header, <code>absolute</code> en el badge, <code>fixed</code> en el botón flotante.</p>
+            <button class="btn">Detalles</button>
+        </article>
+        <article class="card">
+            <h3>Responsive</h3>
+            <p>Tipografías fluidas y media queries para móviles/tablets.</p>
+            <button class="btn">Probar</button>
+        </article>
+        </div>
+    </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="contacto">
+    <div class="container">
+        <h2>Contacto</h2>
+        <form class="form">
+        <label>
+            Nombre
+            <input type="text" placeholder="Tu nombre" />
+        </label>
+        <label>
+            Email
+            <input type="email" placeholder="tucorreo@ejemplo.com" />
+        </label>
+        <label class="full">
+            Mensaje
+            <textarea rows="4" placeholder="¿En qué te ayudo?"></textarea>
+        </label>
+        <button class="btn primario">Enviar</button>
+        </form>
+    </div>
+    </section>
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+    <div class="container">
+    <small>© 2025 MiSitio. Hecho con ♥ y CSS moderno.</small>
+    </div>
+</footer>
+
+<!-- BOTÓN FLOTANTE (position: fixed) -->
+<button class="boton-flotante" aria-label="Ayuda">?</button>
+</body>
+</html>
